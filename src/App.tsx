@@ -49,7 +49,10 @@ function App() {
         let result = prompt("닉네임을 입력해주세요");
         //prompt가 null 될 수 있으니 null이 아닐 경우에만 추가하도록 설정
         if (result !== null && result.trim() !== "") {
-          setResultRecord((prevRecord) => [...prevRecord, [result, tryCount]]);
+          setResultRecord((prevRecord) => [
+            ...prevRecord,
+            [result!.trim(), tryCount], //result가 null이 아님을 확실히 알림
+          ]);
         }
         setInputHistory([]);
         setTryCount(0);
