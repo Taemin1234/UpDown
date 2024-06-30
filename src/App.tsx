@@ -51,7 +51,7 @@ function App() {
         if (result !== null && result.trim() !== "") {
           setResultRecord((prevRecord) => [
             ...prevRecord,
-            [result!.trim(), tryCount], //result가 null이 아님을 확실히 알림
+            [result!.trim(), tryCount], //result가 null이 아님을 확실히 알림(타입단언)
           ]);
         }
         setInputHistory([]);
